@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package translation;
+
+message GetTranslationsRequest {
+  repeated string keys = 1;
+  string language = 2;
+}
+
+message Translation {
+  string key = 1;
+  string value = 2;
+}
+
+message GetTranslationsResponse {
+  repeated Translation translations = 1;
+}
+
+service TranslationService {
+  rpc GetTranslations(GetTranslationsRequest) returns (GetTranslationsResponse);
+}
